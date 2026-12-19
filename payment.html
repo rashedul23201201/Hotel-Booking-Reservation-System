@@ -5,140 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment Management - BlueWave Hotel</title>
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        body {
-            background: #0f172a;
-            color: #fff;
-            font-family: Arial, sans-serif;
-            margin: 0;
-        }
-
-        header {
-            background: #1e293b;
-            padding: 15px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header .logo {
-            font-size: 1.5rem;
-            color: #4cc9f0;
-            font-weight: bold;
-        }
-
-        nav a {
-            color: #fff;
-            margin-left: 20px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        nav a.active {
-            color: #4cc9f0;
-        }
-
-        .container {
-            padding: 40px;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        h1 {
-            color: #4cc9f0;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            background: #1e293b;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        th,
-        td {
-            padding: 12px;
-            text-align: center;
-            border-bottom: 1px solid #334155;
-        }
-
-        th {
-            background: #334155;
-            color: #4cc9f0;
-        }
-
-        tr:hover {
-            background: #0f172a;
-        }
-
-        .action-btn {
-            padding: 5px 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 2px;
-        }
-
-        .edit {
-            background: #4cc9f0;
-            color: #000;
-        }
-
-        .delete {
-            background: #e63946;
-            color: #fff;
-        }
-
-        .form-container {
-            background: #1e293b;
-            padding: 30px;
-            border-radius: 10px;
-            max-width: 500px;
-            margin: 20px auto;
-        }
-
-        .form-container h3 {
-            color: #4cc9f0;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .form-container label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-
-        .form-container input,
-        .form-container select {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 5px;
-            border: none;
-        }
-
-        .form-container button {
-            width: 100%;
-            padding: 12px;
-            background: #4cc9f0;
-            color: #000;
-            font-weight: bold;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .form-container button:hover {
-            opacity: 0.8;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -160,15 +27,20 @@
 
         <div class="form-container">
             <h3 id="formTitle">Add Payment</h3>
+            <div id="formFeedback" class="form-feedback" role="alert"></div>
             <form id="paymentForm">
-                <label for="bookingId">Booking ID</label>
-                <input type="number" id="bookingId" required placeholder="Enter Booking ID">
+                <label for="bookingId">Booking</label>
+                <select id="bookingId" required></select>
+
+                <div id="paymentSummary" class="form-summary">
+                    Select a booking to view total, paid, and remaining due.
+                </div>
 
                 <label for="paymentDate">Payment Date</label>
                 <input type="date" id="paymentDate" required>
 
                 <label for="amount">Amount Paid</label>
-                <input type="number" id="amount" required placeholder="Enter amount">
+                <input type="number" id="amount" required min="0.01" step="0.01" placeholder="Enter amount">
 
                 <label for="method">Payment Method</label>
                 <select id="method" required>
@@ -184,14 +56,43 @@
                     <option value="Failed">Failed</option>
                 </select>
 
-                <button type="submit" id="submitBtn">Add Payment</button>
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn">Add Payment</button>
+                    <button type="button" id="cancelBtn" class="btn-cancel" hidden>Cancel</button>
+                </div>
             </form>
         </div>
 
-        
+        <div class="search-bar">
+            <span id="recordCount" class="record-count">0 payments</span>
+            <input type="text" id="searchInput" placeholder="Search by booking ID, customer, method, or status...">
+        </div>
 
+        <div class="table-container">
+            <table id="paymentTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Booking</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Due</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
     </div>
-    <script src="js/payment.js"></script>
+
+    <footer>
+        &copy; 2026 BlueWave Hotel. All Rights Reserved.
+    </footer>
+
+    <script src="storage.js"></script>
+    <script src="payment.js"></script>
 </body>
 
 </html>

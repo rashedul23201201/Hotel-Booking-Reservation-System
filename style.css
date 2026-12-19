@@ -5,21 +5,34 @@
     box-sizing: border-box;
 }
 
+html,
 body {
-    font-family: 'Poppins', sans-serif;
-    color: #fff;
-    background: #0d1b2a;
+    min-height: 100%;
 }
 
+body {
+    font-family: Arial, 'Poppins', sans-serif;
+    color: #fff;
+    background: #0f172a;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Navigation */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
     padding: 15px 40px;
-    background: rgba(0, 0, 50, 0.9);
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid #334155;
     position: fixed;
     width: 100%;
     top: 0;
+    left: 0;
     z-index: 1000;
 }
 
@@ -27,13 +40,21 @@ header .logo {
     font-size: 1.5rem;
     color: #4cc9f0;
     font-weight: bold;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
 }
 
 nav a {
     color: #fff;
     text-decoration: none;
-    margin-left: 20px;
-    transition: 0.3s;
+    font-weight: bold;
+    transition: color 0.25s;
 }
 
 nav a:hover,
@@ -41,96 +62,399 @@ nav a.active {
     color: #4cc9f0;
 }
 
-section {
-    padding: 120px 40px 60px 40px;
+/* Home Hero */
+.hero {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 45%, #0f4c75 100%);
+    min-height: 100vh;
+    padding: 100px 24px 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #4cc9f0;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.hero a {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #4cc9f0;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: opacity 0.25s;
+}
+
+.hero a:hover {
+    opacity: 0.85;
+}
+
+/* Services Section */
+.services {
+    padding: 80px 40px;
+    background: #0f172a;
+    color: #fff;
+    text-align: center;
+}
+
+.services h2 {
+    color: #4cc9f0;
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+}
+
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: #1e293b;
+    padding: 28px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    transition: background 0.25s;
+}
+
+.service-card:hover {
+    background: #334155;
+}
+
+.service-card h3 {
+    color: #4cc9f0;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #e2e8f0;
+    line-height: 1.5;
+}
+
+/* Management Page Container */
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 105px 24px 48px;
+}
+
+h1 {
+    color: #4cc9f0;
+    text-align: center;
+    margin-bottom: 28px;
 }
 
 h2 {
     color: #4cc9f0;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
     text-align: center;
 }
 
+/* Form */
+.form-container {
+    background: #1e293b;
+    padding: 28px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    max-width: 520px;
+    margin: 0 auto 24px;
+}
+
+.form-container h3 {
+    color: #4cc9f0;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    margin-top: 4px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #4cc9f0;
+}
+
+select option:disabled {
+    color: #64748b;
+}
+
+.form-summary {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #4cc9f0;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.form-feedback {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.form-feedback.show {
+    display: block;
+}
+
+.form-feedback.error {
+    background: rgba(230, 57, 70, 0.18);
+    border: 1px solid #e63946;
+    color: #fecaca;
+}
+
+.form-feedback.success {
+    background: rgba(34, 197, 94, 0.18);
+    border: 1px solid #22c55e;
+    color: #bbf7d0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.form-actions button[type="submit"] {
+    flex: 1;
+    padding: 12px;
+    background: #4cc9f0;
+    color: #000;
+}
+
+.btn-cancel {
+    background: #475569;
+    color: #fff;
+    padding: 12px 18px;
+}
+
+.btn-cancel[hidden] {
+    display: none;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 12px;
+}
+
+.search-bar .record-count {
+    color: #94a3b8;
+    font-size: 0.92rem;
+}
+
+.search-bar input {
+    width: 280px;
+    max-width: 100%;
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+/* Table */
 .table-container {
     overflow-x: auto;
-    margin: 20px auto;
-    width: 95%;
+    width: 100%;
+    background: #1e293b;
+    border-radius: 10px;
+    border: 1px solid #334155;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-}
-
-table,
-th,
-td {
-    border: 1px solid #4cc9f0;
+    min-width: 640px;
 }
 
 th,
 td {
-    padding: 12px;
+    padding: 12px 14px;
     text-align: center;
+    border-bottom: 1px solid #334155;
+    white-space: nowrap;
 }
 
 th {
-    background: #1b263b;
+    background: #334155;
+    color: #4cc9f0;
+    font-size: 0.92rem;
 }
 
-tr:nth-child(even) {
-    background: #162447;
+tbody tr:hover {
+    background: #0f172a;
 }
 
-button {
-    padding: 8px 15px;
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-row td {
+    color: #94a3b8;
+    padding: 24px;
+    font-style: italic;
+}
+
+/* Action Buttons */
+.action-btn {
+    padding: 6px 12px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: 0.3s;
-}
-
-button.edit {
-    background: #4cc9f0;
-    color: #000;
-}
-
-button.delete {
-    background: #e63946;
-}
-
-button:hover {
-    opacity: 0.8;
-}
-
-form {
-    max-width: 600px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    background: rgba(0, 0, 30, 0.9);
-    padding: 20px;
-    border-radius: 10px;
-}
-
-input,
-select {
-    padding: 10px;
-    border-radius: 5px;
-    border: none;
-}
-
-.btn-submit {
-    background: #4cc9f0;
+    margin: 0 3px;
+    font-size: 0.85rem;
     font-weight: bold;
-    color: #000;
-    cursor: pointer;
 }
 
+button.edit,
+.action-btn.edit {
+    background: #4cc9f0;
+    color: #000;
+}
+
+button.delete,
+.action-btn.delete {
+    background: #e63946;
+    color: #fff;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-available,
+.status-confirmed,
+.status-paid {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+}
+
+.status-pending,
+.status-booked {
+    background: rgba(250, 204, 21, 0.2);
+    color: #fde047;
+}
+
+.status-maintenance,
+.status-cancelled,
+.status-failed {
+    background: rgba(230, 57, 70, 0.22);
+    color: #fca5a5;
+}
+
+/* Footer */
 footer {
     text-align: center;
-    padding: 20px;
-    background: #1b263b;
-    margin-top: 50px;
+    padding: 20px 24px;
+    background: #1e293b;
+    border-top: 1px solid #334155;
+    color: #cbd5e1;
+    margin-top: auto;
+    font-size: 0.92rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 12px 20px;
+    }
+
+    nav {
+        gap: 12px;
+        font-size: 0.92rem;
+    }
+
+    .container {
+        padding: 130px 16px 36px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .search-bar input {
+        width: 100%;
+    }
 }
